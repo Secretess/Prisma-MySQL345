@@ -1,0 +1,2 @@
+ALTER TABLE `bookings`
+    MODIFY COLUMN `bookingCode` VARCHAR(20) NOT NULL;

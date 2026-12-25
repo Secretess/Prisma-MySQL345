@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Book {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(150)
+  author    String   @db.VarChar(100)
+  category  String   @db.VarChar(30)
+  price     Decimal  @db.Decimal(10, 2)
+  year      Int
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  isbn      String?  @unique @db.VarChar(17)
+  stock     Int      @default(0)
+
+  @@map("books")
+}
+
+model Booking {
+  id          Int    @id @default(autoincrement())
+  room        String @db.VarChar(20)
+  bookingCode String @unique @db.VarChar(20)
+  bookedBy    String @db.VarChar(100)
+  date        String @db.VarChar(10)
+  startHour   Int
+  hours       Int
+
+  @@map("bookings")
+}
